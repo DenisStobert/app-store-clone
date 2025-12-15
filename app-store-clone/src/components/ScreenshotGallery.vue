@@ -1,8 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { criticalData } from '../data/appData.critical'
-import { loadSecondaryData } from '../data/dataLoader'
-import { galleryData } from '../data/galleryData'
+import { useSecondaryData } from '../data/useSecondaryData'
 
 // Start with critical (first) screenshot
 const screenshots = ref([...criticalData.gallery])
@@ -20,7 +19,7 @@ onMounted(async () => {
   
   isLoadingMore.value = true
   try {
-    const secondary = await loadSecondaryData()
+    const secondary = await useSecondaryData()
     screenshots.value = [...criticalData.gallery, ...secondary.galleryRest]
     allLoaded.value = true
   } catch (error) {

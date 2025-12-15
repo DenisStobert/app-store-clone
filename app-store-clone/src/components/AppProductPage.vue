@@ -1,7 +1,7 @@
 <script setup>
 import { ref, defineAsyncComponent, onMounted, provide } from 'vue'
 import { criticalData } from '../data/appData.critical'
-import { loadSecondaryData } from '../data/dataLoader'
+import { useSecondaryData } from '../data/useSecondaryData'
 import TheHeader from './TheHeader.vue'
 import AppHero from './AppHero.vue'
 import InfoScroll from './InfoScroll.vue'
@@ -42,7 +42,7 @@ onMounted(async () => {
   // 3. Fetch heavy data immediately
   isSecondaryDataLoading.value = true
   try {
-    secondaryData.value = await loadSecondaryData()
+    secondaryData.value = await useSecondaryData()
     isSecondaryDataLoaded.value = true
   } catch (error) {
     console.error('Failed to load secondary data:', error)

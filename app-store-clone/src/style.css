@@ -33,7 +33,13 @@ body {
   padding: 0;
 }
 
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
+header {
+  padding-top: env(safe-area-inset-top);
+}
 
 @layer base {
   body {
