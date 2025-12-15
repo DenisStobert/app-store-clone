@@ -14,16 +14,21 @@ const isExpanded = ref(false)
       >
         {{ criticalData.description }}
       </p>
-      <div 
+      <div
         v-if="!isExpanded"
-        class="absolute bottom-0 right-0 pl-12 pr-0 bg-gradient-to-l from-white via-white to-transparent dark:from-black dark:via-black h-[1.5em] flex items-center"
+        class="absolute inset-x-0 bottom-0 h-10 flex items-end justify-end pointer-events-none"
       >
-        <button 
-          @click="isExpanded = true"
-          class="text-[#0a84ff] text-[15px] font-medium active:opacity-50 bg-white dark:bg-black pl-1"
+        <div
+          class="pointer-events-auto px-2 py-1 bg-gradient-to-t from-white via-white/90 to-transparent
+                 dark:from-black dark:via-black/90"
         >
-          more
-        </button>
+          <button
+            @click="isExpanded = true"
+            class="text-[15px] font-medium text-[#0a84ff] active:opacity-60"
+          >
+            more
+          </button>
+        </div>
       </div>
     </div>
   </div>

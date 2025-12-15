@@ -44,13 +44,22 @@ const history = computed(() => secondaryData.value?.whatsNew?.history || [
         {{ whatsNew.notes }}
       </p>
       
-      <button 
+      <div
         v-if="!showFull"
-        @click="showFull = true"
-        class="absolute bottom-0 right-0 pl-8 pr-0 bg-gradient-to-r from-transparent via-white to-white dark:via-black dark:to-black text-[#0a84ff] text-[15px]"
+        class="absolute inset-x-0 bottom-0 h-10 flex items-end justify-end pointer-events-none"
       >
-        more
-      </button>
+        <div
+          class="pointer-events-auto px-2 py-1 bg-gradient-to-t from-white via-white/90 to-transparent
+                 dark:from-black dark:via-black/90"
+        >
+          <button
+            @click="showFull = true"
+            class="text-[15px] font-medium text-[#0a84ff] active:opacity-60"
+          >
+            more
+          </button>
+        </div>
+      </div>
     </div>
 
     <IOSSheet :isOpen="showHistory" title="Version History" @close="showHistory = false">
